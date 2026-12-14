@@ -90,13 +90,23 @@ shot2 = render_terminal_png(
 
 shot3 = render_terminal_png(
     "screenshot3.png",
-    "Node.js v22.19.0 — КР4 Задание 3: query-builders.js",
+    "Node.js v22.19.0 — КР4 Задание 3: query-builders.js + SQLite",
     [
-        ("PS C:\\Users\\user\\Desktop\\ТИПЫ> node kr4/run_task3_demo.js", "#93c5fd"),
+        ("PS C:\\Users\\user\\Desktop\\ТИПЫ> node --experimental-sqlite kr4/run_task3_demo.js", "#93c5fd"),
         ("", "#e2e8f0"),
         ('[query-builders] Входной фильтр: {"completed":false}', "#fde047"),
         ("[SQL]: SELECT id, title, completed, priority, category_id AS categoryId, created_at AS createdAt FROM tasks WHERE completed = ? ORDER BY id ASC", "#4ade80"),
         ("[PARAMS]: [0]", "#38bdf8"),
+        ("", "#e2e8f0"),
+        ("[РЕЗУЛЬТАТ ВЫПОЛНЕНИЯ ЗАПРОСА ИЗ БД]:", "#fde047"),
+        ("┌─────────┬────┬────────────────────────────────┬───────────┬──────────┬────────────┬───────────────────────┐", "#64748b"),
+        ("│ (index) │ id │ title                          │ completed │ priority │ categoryId │ createdAt             │", "#cbd5e1"),
+        ("├─────────┼────┼────────────────────────────────┼───────────┼──────────┼────────────┼───────────────────────┤", "#64748b"),
+        ("│ 0       │ 4  │ 'Подготовить модель задач'     │ 0         │ 'high'   │ 2          │ '2026-11-12 10:30:00' │", "#e2e8f0"),
+        ("│ 1       │ 7  │ 'Проверить методы массивов'    │ 0         │ 'low'    │ 1          │ '2026-11-13 11:15:00' │", "#e2e8f0"),
+        ("│ 2       │ 13 │ 'Разобрать Promise'            │ 0         │ 'high'   │ 1          │ '2026-11-15 14:20:00' │", "#e2e8f0"),
+        ("│ 3       │ 34 │ 'Провести рефакторинг клиента' │ 0         │ 'high'   │ 2          │ '2026-11-18 18:45:00' │", "#e2e8f0"),
+        ("└─────────┴────┴────────────────────────────────┴───────────┴──────────┴────────────┴───────────────────────┘", "#64748b"),
     ],
 )
 
@@ -280,7 +290,12 @@ listing2 = (
     + pathlib.Path(r"C:\Users\user\Desktop\ТИПЫ\practice-11\03_queries.sql").read_text(encoding="utf-8")
 )
 
-listing3 = pathlib.Path(r"C:\Users\user\Desktop\ТИПЫ\practice-12\src\query-builders.js").read_text(encoding="utf-8")
+listing3 = (
+    "// practice-12/src/query-builders.js\n"
+    + pathlib.Path(r"C:\Users\user\Desktop\ТИПЫ\practice-12\src\query-builders.js").read_text(encoding="utf-8")
+    + "\n// kr4/run_task3_demo.js (подключение к БД из Задания 2 и вывод console.table)\n"
+    + pathlib.Path(r"C:\Users\user\Desktop\ТИПЫ\kr4\run_task3_demo.js").read_text(encoding="utf-8")
+)
 
 listing4 = (
     "// practice-12/src/store.js (методы save и update)\n"
