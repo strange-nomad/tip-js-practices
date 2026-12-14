@@ -413,5 +413,10 @@ for p in doc.paragraphs:
         p_exp.runs[0].font.name = "Times New Roman"
         p_exp.runs[0].font.size = Pt(11)
 
-doc.save(output_path)
-print("Saved beautifully formatted report to:", output_path, "Size:", os.path.getsize(output_path), "bytes")
+try:
+    doc.save(output_path)
+    print("Saved beautifully formatted report to:", output_path, "Size:", os.path.getsize(output_path), "bytes")
+except PermissionError:
+    alt_path = r"C:\Users\user\Desktop\ТИПЫ\КР3_ЭФБО-17-25_КабановА_обновленный.docx"
+    doc.save(alt_path)
+    print("Saved to alternate path because Word has file open:", alt_path, "Size:", os.path.getsize(alt_path), "bytes")
